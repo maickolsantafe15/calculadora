@@ -1,31 +1,38 @@
 from usuario import Usuario
-from calculadora import Calculadora
-from numero import Numero
+from carro import Carro
+from parqueadero import Parqueadero
 
-usuario1 = Usuario("Maickol", "1092533266")
-numero1 = Numero(8)
-numero2 = Numero(5)
+# Datos del usuario 
+nombre = input("Ingrese nombre del cliente: ")
+cedula = int(input("Ingrese cédula del cliente: "))
+tipo_usuario = input("Ingrese tipo de cliente: ")
 
+usuario = Usuario(nombre, cedula, tipo_usuario)
 
-calculadora1 = Calculadora(numero1, numero2)
+# Datos del carro 
+placa = input("Ingrese placa del carro: ")
+tipo = input("Ingrese el tipo del carro: ")
+color = input("Ingrese color del carro: ")
+puesto = int(input("Ingrese el número de puesto: "))
 
+carro = Carro(placa, tipo, color, puesto)
 
-suma = calculadora1.resultado_suma
-resta = calculadora1.resultado_resta
-multiplicacion = calculadora1.resultado_multiplicacion
-division = calculadora1.resultado_division
+# Crear objeto parqueadero 
+parqueadero = Parqueadero("", "", "ocupado", usuario, carro)
 
-fecha_actual = calculadora1.get_fecha()
-fecha_cambiada = calculadora1.set_fecha('2025-18-02')
+# Registrar entrada 
+parqueadero.registrar_entrada()
 
+# Preguntar salida
+registrar_salida = input("¿Desea ingresar la salida de un carro? si/no ")
 
-print(usuario1.mostrar_info())
-print(calculadora1.mostrar_info())
-print(numero1.mostrar_info())
-print(numero2.mostrar_info())
-print(f"Suma: {suma}")
-print(f"Resta: {resta}")
-print(f"Multiplicación: {multiplicacion}")
-print(f"División: {division}")
-print(f"Fecha de la calculadora (antes): {fecha_actual}")
-print(f"Fecha de la calculadora (después): {fecha_cambiada}")
+if registrar_salida.lower() == "si":
+    puesto_buscar = int(input("Ingrese el número del puesto del carro para dar salida: "))
+    parqueadero.registrar_salida(puesto_buscar)
+elif registrar_salida.lower() == "no":
+    print("No se registrará la salida de ningún carro.")
+else:
+    print("Opción inválida.")
+
+# Mostrar tabla
+parqueadero.mostrar_info_p()
